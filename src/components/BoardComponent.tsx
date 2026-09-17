@@ -46,7 +46,6 @@ const BoardComponent: FC<BoardProps> = ({board, setBoard, currentPlayer, swapPla
         onGameOver(currentPlayer?.color ?? nextPlayerColor);
       }
       if (promotion) {
-        // ask UI to show promotion modal for target cell
         onPromoteRequest(cell);
       }
       setSelectedCell(null);

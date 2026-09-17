@@ -45,17 +45,28 @@ export class Board {
   }
 
   public isCellUnderAttack(target: Cell, attackingColor: Colors): boolean {
-    return this.getFigures().some(figure => {
-      if (figure.color !== attackingColor) return false;
-      const original = target.figure;
-      // Temporarily ignore the king on the target to check attack paths
-      target.figure = null;
-      const can = figure.canMove(target);
-      target.figure = original;
-      return can;
-    });
-  }
+  return this.getFigures().some(figure => {
+    if (figure.color !== attackingColor) {
+      return false;
+    }
+    if (figure instanceof Pawn) {
+      const direction = attackingColor === Colors.BLACK ? 1 : -1;
 
+      return (
+        Math.abs(figure.cell.x - target.x) === 1 &&
+        target.y === figure.cell.y + direction
+      );
+    }
+
+    const originalFigure = target.figure;
+    target.figure = null;
+
+    const canAttack = figure.canMove(target);
+
+    target.figure = originalFigure;
+    return canAttack;
+  });
+}
   public isCheck(color: Colors): boolean {
     const kingCell = this.getKing(color);
 
@@ -164,10 +175,6 @@ export class Board {
     new Rook(Colors.WHITE, this.getCell(0, 7))
     new Rook(Colors.WHITE, this.getCell(7, 7))
   }
-
-  // public addFisherFigures() {
-  //
-  // }
 
   public addFigures() {
     this.addPawns()

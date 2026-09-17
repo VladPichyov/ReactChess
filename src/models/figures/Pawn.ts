@@ -20,7 +20,6 @@ export class Pawn extends Figure {
     const direction = this.cell.figure?.color === Colors.BLACK ? 1 : -1
     const firstStepDirection = this.cell.figure?.color === Colors.BLACK ? 2 : -2
 
-    // Обычный шаг на 1 клетку: целевая клетка должна быть пуста
     if (target.x === this.cell.x && target.y === this.cell.y + direction) {
       if (this.cell.board.getCell(target.x, target.y).isEmpty()) {
         return true;

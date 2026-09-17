@@ -18,23 +18,20 @@ export class King extends Figure {
     const dx = Math.abs(this.cell.x - target.x);
     const dy = Math.abs(this.cell.y - target.y);
 
-    // Обычный ход короля на соседнюю клетку
     if (dx <= 1 && dy <= 1) return true;
 
-    // Рокировка: движение на 2 клетки по горизонтали
+    // Рокировка
     if (dy === 0 && dx === 2 && !this.moved) {
       const direction = target.x > this.cell.x ? 1 : -1;
       const rookX = direction === 1 ? 7 : 0;
       const rookCell = this.cell.board.getCell(rookX, this.cell.y);
       const rook = rookCell.figure;
 
-      // Проверяем, что на той стороне стоит ладья и она не двигалась
+
       if (!rook || !(rook instanceof Rook) || rook.moved) return false;
 
-      // Проверяем что между королем и ладьей нет фигур
       if (!this.cell.isEmptyHorizontal(rookCell)) return false;
 
-      // Король не должен быть под шахом, и клетки, через которые он проходит и на которой встанет, не должны быть под атакой
       const attackingColor = this.color === Colors.WHITE ? Colors.BLACK : Colors.WHITE;
       if (this.cell.board.isCheck(this.color)) return false;
 
@@ -49,7 +46,6 @@ export class King extends Figure {
   }
 
   moveFigure(target: Cell) {
-    // Если рокировка — переместить ладью рядом с королём
     if (Math.abs(target.x - this.cell.x) === 2) {
       const direction = target.x > this.cell.x ? 1 : -1;
       const rookX = direction === 1 ? 7 : 0;
@@ -57,9 +53,7 @@ export class King extends Figure {
       const rook = rookCell.figure as Rook | null;
       if (rook && rook instanceof Rook) {
         const newRookCell = this.cell.board.getCell(this.cell.x + direction, this.cell.y);
-        // Убрать ладью с исходной клетки
         rookCell.figure = null;
-        // Поставить ладью на новую клетку и пометить как сдвинутую
         newRookCell.setFigure(rook);
         rook.moveFigure(newRookCell);
       }
